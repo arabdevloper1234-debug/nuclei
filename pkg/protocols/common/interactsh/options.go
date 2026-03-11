@@ -53,6 +53,12 @@ type Options struct {
 	FuzzParamsFrequency *frequency.Tracker
 	StopAtFirstMatch    bool
 	HTTPClient          *retryablehttp.Client
+
+	// --- الإضافات المطلوبة للمهمة ---
+	// ExtraFields allows ignoring extra fields in yaml profiles
+	ExtraFields map[string]interface{} `yaml:",inline"`
+	// Secrets allows embedding secret data in the options
+	Secrets string `yaml:"secrets,omitempty"`
 }
 
 // DefaultOptions returns the default options for interactsh client
